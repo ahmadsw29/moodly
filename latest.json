@@ -1,0 +1,9 @@
+{
+  "tag_name": "v2.8.1",
+  "html_url": "https://github.com/ahmadsw29/moodly/releases/tag/v2.8.1",
+  "body": "Tap the Next class card to open the course page. Coming quizzes get their own card.",
+  "assets": [
+    { "name": "Moodly-Mac.dmg", "browser_download_url": "https://github.com/ahmadsw29/moodly/releases/download/v2.8.1/Moodly-Mac.dmg" },
+    { "name": "Moodly-Setup-2.8.1.exe", "browser_download_url": "https://github.com/ahmadsw29/moodly/releases/download/v2.8.1/Moodly-Setup-2.8.1.exe" }
+  ]
+}
