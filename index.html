@@ -19,7 +19,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e131d);--grid:light-dark(#e9eef7,#182032);--ink:light-dark(#141a26,#eef1f7);--soft:light-dark(#566074,#a3acbf);--navy:#142140;--navy2:#1d2d55;--hl:#ffd60a;--blue:light-dark(#2f5bea,#86a6ff);--card:light-dark(#ffffff,#151b28);--line:light-dark(#dde3ee,#263149)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans Hebrew",system-ui,sans-serif;overflow-x:clip}
 .paper{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
 .band{padding-block:clamp(36px,5vw,76px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
@@ -32,8 +32,14 @@ p{margin:0}
 a{color:var(--blue)}
 img{max-width:100%;display:block}
 .mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--hl) 75%,transparent) 58%,color-mix(in srgb,var(--hl) 75%,transparent) 92%,transparent 92%);padding:0 2px}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:22px;height:60px;padding:0 max(5vw,16px);max-width:none}
+/* Liquid Glass, like the app: a floating bar that blurs and brightens what scrolls under it, with light caught on its rim */
+:root{--glass:light-dark(rgba(255,255,255,.55),rgba(30,36,52,.5));--rim:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.2));--rim-low:light-dark(rgba(255,255,255,.3),rgba(255,255,255,.05));--gline:light-dark(rgba(20,33,64,.1),rgba(255,255,255,.1));--sheen:linear-gradient(180deg,light-dark(rgba(255,255,255,.6),rgba(255,255,255,.12)),transparent 45%)}
+nav{position:sticky;top:12px;z-index:5;margin:12px max(3vw,10px) 0;border-radius:20px;background:var(--glass);background-image:var(--sheen);
+  -webkit-backdrop-filter:blur(22px) saturate(1.9);backdrop-filter:blur(22px) saturate(1.9);
+  box-shadow:inset 0 1px 0 var(--rim),inset 0 -1px 0 var(--rim-low),inset 0 0 0 .5px var(--gline),0 10px 30px -14px rgba(20,33,64,.35)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:58px;padding:0 10px 0 16px;max-width:none}
+.glasscard{background:var(--glass);background-image:var(--sheen);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);
+  box-shadow:inset 0 1px 0 var(--rim),inset 0 -1px 0 var(--rim-low),inset 0 0 0 .5px var(--gline),0 18px 40px -18px rgba(20,33,64,.45);border-radius:20px}
 .logo{display:flex;align-items:center;gap:10px;font:800 20px "Inter Tight",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
 .logo i{width:32px;height:32px;border-radius:9px;background:var(--navy);display:grid;place-items:center;color:#fff;font-style:normal;font-size:17px;position:relative;overflow:hidden}
 .logo i::after{content:"";position:absolute;left:7px;right:7px;bottom:6px;height:3px;background:var(--hl);border-radius:2px}
@@ -65,6 +71,26 @@ nav .wrap{display:flex;align-items:center;gap:22px;height:60px;padding:0 max(5vw
 .sample{font-size:13px;color:var(--soft);margin-top:14px;max-width:60%}
 .navy{background:var(--navy);color:#fff}
 .navy .soft,.navy p{color:#c7d0e6}
+.new{position:relative;overflow:hidden}
+.new .wrap{position:relative}
+.new .glow{position:absolute;inset:-10% -5% auto;height:120%;pointer-events:none;filter:blur(70px);opacity:.55;
+  background:radial-gradient(28% 34% at 18% 40%,#e0435a,transparent 70%),radial-gradient(26% 30% at 46% 70%,#1f9a6a,transparent 70%),radial-gradient(26% 32% at 72% 36%,#7a4be0,transparent 70%),radial-gradient(24% 30% at 90% 72%,#ef8a2a,transparent 70%)}
+:root[data-theme=dark] .new .glow{opacity:.4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .new .glow{opacity:.4}}
+.showcase{position:relative;margin-top:34px;padding:0 0 30px}
+.win{width:78%;margin:0;border-radius:16px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(20,33,64,.55),0 0 0 1px var(--line)}
+.win img{width:100%;aspect-ratio:1280/800;object-fit:cover;object-position:top}
+.callouts{position:absolute;right:0;top:4%;width:min(36%,400px);display:grid;gap:14px}
+.callouts .glasscard{padding:18px 20px}
+.callouts h3{font-size:18px;margin-bottom:4px}
+.callouts p{font-size:15px;color:var(--soft)}
+.newlist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:22px;border-top:1px solid var(--line);padding-top:28px}
+.newlist h3{font-size:17px;margin-bottom:4px}
+.newlist p{font-size:15px;color:var(--soft)}
+.newphone{display:none}
+@media(max-width:1000px){.win{width:100%}.callouts{position:static;width:auto;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:-40px;padding:0 14px}.newlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.win{display:none}.newphone{display:block;max-width:300px;margin:0 auto;border-radius:34px;background:#0b0f18;padding:8px}.newphone img{border-radius:27px;aspect-ratio:390/844;object-fit:cover;object-position:top;width:100%}
+  .callouts{grid-template-columns:minmax(0,1fr);margin-top:-90px;padding:0 8px}.newlist{grid-template-columns:minmax(0,1fr)}}
 .strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;margin-top:34px}
 .strip figure{margin:0}
 .strip .shot{border-radius:26px;background:#0b0f18;padding:6px}
@@ -122,7 +148,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top"><i>M</i>Moodly</a>
-  <div class="navlinks"><a href="#features">Features</a><a href="#download">Download</a><a href="#install">How to install</a><a href="#privacy">Privacy</a><a href="#faq">Questions</a></div>
+  <div class="navlinks"><a href="#new">New</a><a href="#features">Features</a><a href="#download">Download</a><a href="#install">How to install</a><a href="#privacy">Privacy</a><a href="#faq">Questions</a></div>
   <a class="btn primary" href="#download" style="min-height:40px;padding:0 16px">Download</a>
 </div></nav>
 
@@ -141,10 +167,29 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <p class="sample">Screens show Moodly's demo mode, with made-up courses and homework. All versions are on <a href="https://github.com/ahmadsw29/moodly/releases" target="_blank" rel="noopener">GitHub</a>.</p>
 </div></header>
 
+<section class="band new" id="new"><div class="glow" aria-hidden="true"></div><div class="wrap">
+  <div class="head"><h2>Homework you can keep track of</h2><p>New in Moodly 2.8: see how far along each course is, add work that isn't on Moodle, and tick things off on every device at once.</p></div>
+  <div class="showcase">
+    <figure class="win"><img class="lt" src="shots/desk-homework.webp" alt="Moodly's Homework page with a progress card for each course" loading="lazy"><img class="dk" src="shots/desk-homework-dark.webp" alt="The Homework page in dark mode" loading="lazy"></figure>
+    <figure class="newphone"><img class="lt" src="shots/phone-homework.webp" alt="Homework with progress cards on a phone" loading="lazy"><img class="dk" src="shots/phone-homework-dark.webp" alt="" loading="lazy"></figure>
+    <div class="callouts">
+      <div class="glasscard"><h3>Your progress</h3><p>For each course: how many assignments you handed in, what you missed, and how many WeBWorK sets you've solved.</p></div>
+      <div class="glasscard"><h3>Your own tasks</h3><p>Add a lab report or paper homework, with a course, a due date and notes. It sits with everything else.</p></div>
+      <div class="glasscard"><h3>Mark as done, everywhere</h3><p>Where your lecturer has Moodle's Mark as done button, Moodly presses it for you, so the tick shows on every device.</p></div>
+    </div>
+  </div>
+  <div class="newlist">
+    <div><h3>Read once, read everywhere</h3><p>An update you open on your laptop is already read on your phone, because Moodly marks it read in Moodle.</p></div>
+    <div><h3>Files open in your apps</h3><p>PDFs from your courses open in Preview on a Mac and in your PDF app on Windows.</p></div>
+    <div><h3>Liquid Glass</h3><p>The tab bar, sidebar and menus are made of glass that picks up the colours of what's behind them, on every platform.</p></div>
+    <div><h3>Now on Android</h3><p>Download it below and install it on any phone running Android 10 or later.</p></div>
+  </div>
+</div></section>
+
 <section class="band navy" id="features"><div class="wrap">
   <div class="head"><h2>Everything Moodle hides three clicks deep, on one screen</h2><p>Moodly reads the same Moodle pages, WeBWorK sets and student portal you already use, then lays them out by what you need to do next.</p></div>
   <div class="strip" id="strip">
-    <figure><div class="shot"><img src="shots/phone-homework.webp" alt="Homework list" loading="lazy"></div><figcaption><b>Homework</b><span>Assignments, quizzes and WeBWorK sets together, with a warning when a draft was never submitted.</span></figcaption></figure>
+    <figure><div class="shot"><img src="shots/phone-homework.webp" alt="Homework list" loading="lazy"></div><figcaption><b>Homework</b><span>Assignments, quizzes and WeBWorK sets together, with your progress per course and a warning when a draft was never submitted.</span></figcaption></figure>
     <figure><div class="shot"><img src="shots/phone-timetable.webp" alt="Weekly timetable" loading="lazy"></div><figcaption><b>Timetable</b><span>Your week from the student portal, exams included. Swipe through weeks; see when the next class is in another building.</span></figcaption></figure>
     <figure><div class="shot"><img src="shots/phone-exams.webp" alt="Exams" loading="lazy"></div><figcaption><b>Exams</b><span>Days left to each מועד, plus appeal and מועד ב׳ sign-up deadlines once a grade comes in.</span></figcaption></figure>
     <figure><div class="shot"><img src="shots/phone-grades.webp" alt="Grades and average" loading="lazy"></div><figcaption><b>Grades</b><span>Your average weighted by credits, and a what-if column to see how a grade would change it.</span></figcaption></figure>
@@ -251,6 +296,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   const FAQ = [
     ['Is Moodly official?', 'No. It’s an independent app made by a TAU student. It isn’t made or endorsed by Tel Aviv University. It shows the same information you see when you open Moodle in a browser.'],
     ['Does it cost anything?', 'No. Moodly is free, with no ads.'],
+    ['Can I keep track of homework that isn’t on Moodle?', 'Yes. On the Homework page, tap Add a task. Give it a course, a due date and notes, and tick it off when you’re done.'],
     ['Can I hand in homework from it?', 'Yes. Open an assignment, choose your files and tap Submit for grading. If your file is only saved as a draft, Moodly warns you on the Today screen.'],
     ['Which courses work?', 'Every course on moodle.tau.ac.il, WeBWorK courses on webwork-eng.tau.ac.il, and the exams and timetable in the student portal.'],
     ['My TAU password changed. What now?', 'Moodly will ask you to sign in again. Sign in once with the new password and it’s saved again.'],
