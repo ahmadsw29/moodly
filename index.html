@@ -132,7 +132,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <div class="cta">
     <a class="btn primary" id="heroDl" href="#download">Download Moodly</a>
     <a class="btn ghost" href="#install">How to install</a>
-    <small id="heroNote">Version 2.8.2</small>
+    <small id="heroNote">Version 2.8.3</small>
   </div>
   <div class="stage">
     <figure class="laptop"><div class="screen"><img class="lt" src="shots/desk-today.webp" alt="Moodly on a laptop: today's classes, the class happening now and the next deadline"><img class="dk" src="shots/desk-today-dark.webp" alt="Moodly on a laptop in dark mode"></div><div class="base"></div></figure>
@@ -202,7 +202,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <script>
 {
   // Downloads come from the GitHub release for this version (github.com/ahmadsw29/moodly/releases).
-  const VERSION = '2.8.2';
+  const VERSION = '2.8.3';
   const REL = 'https://github.com/ahmadsw29/moodly/releases/download/v' + VERSION + '/';
   const ICON = {
     win: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7.5-1v7H3zm0 13l7.5 1v-7H3zm8.5 1.2L21 21v-8.5h-9.5zm0-15.4v7.2H21V3z"/></svg>',
@@ -213,7 +213,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   const PLAT = [
     { id: 'win', name: 'Windows', meta: 'Windows 10 and 11', file: 'Moodly-Setup-' + VERSION + '.exe', size: '115 MB', soon: '' },
     { id: 'mac', name: 'Mac', meta: 'Apple silicon and Intel Macs', file: 'Moodly-Mac.dmg', size: '1 MB', soon: '' },
-    { id: 'android', name: 'Android', meta: 'Android 10 or later', file: '', size: '', soon: 'In testing. Google Play is next.' },
+    { id: 'android', name: 'Android', meta: 'Android 10 or later', file: 'Moodly-' + VERSION + '.apk', size: '6 MB', soon: '' },
     { id: 'ios', name: 'iPhone and iPad', meta: 'iOS 16.2 or later', file: '', size: '', soon: 'Coming to the App Store.' }
   ];
   const STEPS = {

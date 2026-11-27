@@ -1,9 +1,19 @@
 {
-  "tag_name": "v2.8.2",
-  "html_url": "https://github.com/ahmadsw29/moodly/releases/tag/v2.8.2",
-  "body": "New Settings page, Liquid Glass design, and fixes.",
+  "tag_name": "v2.8.3",
+  "html_url": "https://github.com/ahmadsw29/moodly/releases/tag/v2.8.3",
+  "body": "Homework progress, your own tasks, Mark as done that syncs, read updates sync across devices, PDFs open in Preview, and fixes.",
   "assets": [
-    { "name": "Moodly-Mac.dmg", "browser_download_url": "https://github.com/ahmadsw29/moodly/releases/download/v2.8.2/Moodly-Mac.dmg" },
-    { "name": "Moodly-Setup-2.8.2.exe", "browser_download_url": "https://github.com/ahmadsw29/moodly/releases/download/v2.8.2/Moodly-Setup-2.8.2.exe" }
+    {
+      "name": "Moodly-Mac.dmg",
+      "browser_download_url": "https://github.com/ahmadsw29/moodly/releases/download/v2.8.3/Moodly-Mac.dmg"
+    },
+    {
+      "name": "Moodly-Setup-2.8.3.exe",
+      "browser_download_url": "https://github.com/ahmadsw29/moodly/releases/download/v2.8.3/Moodly-Setup-2.8.3.exe"
+    },
+    {
+      "name": "Moodly-2.8.3.apk",
+      "browser_download_url": "https://github.com/ahmadsw29/moodly/releases/download/v2.8.3/Moodly-2.8.3.apk"
+    }
   ]
 }
