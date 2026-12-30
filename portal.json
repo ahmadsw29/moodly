@@ -1,0 +1,11 @@
+{
+  "exams": [
+    "https://my.tau.ac.il/MyTAU/Student_ExamsAndTasks"
+  ],
+  "calendar": [
+    "https://my.tau.ac.il/MyTAU/Student_Calendar"
+  ],
+  "home": [
+    "https://my.tau.ac.il/MyTAU/"
+  ]
+}
