@@ -35,11 +35,11 @@ th{color:var(--soft);font-weight:600}
 <p>This policy covers Moodly for iPhone, iPad, Mac, Windows and Android.</p>
 
 <h2>What Moodly reads and stores</h2>
-<p>Everything below is stored only on your device. Moodly reads it from TAU's websites while you are signed in, so you can see it without opening each site.</p>
+<p>Everything below is stored on your device. On iPhone and iPad, your sign-in and your settings are also kept in your own iCloud account, so your Apple devices stay the same (see iCloud below). Moodly reads the rest from TAU's websites while you are signed in, so you can see it without opening each site.</p>
 <div class="tbl"><table>
 <thead><tr><th>What</th><th>Where it comes from</th><th>Where it's kept</th></tr></thead>
 <tbody>
-<tr><td>Your TAU username, ID number and password, and your WeBWorK login</td><td>You type them in</td><td>The device's secure storage: the Keychain on iPhone, iPad and Mac, and encrypted storage on Windows and Android</td></tr>
+<tr><td>Your TAU username, ID number and password, and your WeBWorK login</td><td>You type them in</td><td>The device's secure storage: the Keychain on iPhone, iPad and Mac, and encrypted storage on Windows and Android. On iPhone and iPad it is saved to iCloud Keychain when you have that turned on</td></tr>
 <tr><td>Your courses, assignments, deadlines, submissions and course files</td><td>TAU Moodle</td><td>On your device</td></tr>
 <tr><td>Your timetable, exams and exam grades</td><td>The TAU student portal</td><td>On your device</td></tr>
 <tr><td>Your WeBWorK sets and progress</td><td>TAU WeBWorK</td><td>On your device</td></tr>
@@ -47,7 +47,7 @@ th{color:var(--soft);font-weight:600}
 <tr><td>Course grades</td><td>TAU Moodle's grade reports</td><td>On your device</td></tr>
 <tr><td>Calendar links you add (for example a timetable link from another site)</td><td>The site the link points to</td><td>On your device</td></tr>
 <tr><td>Course files you choose to save, and the text inside saved PDFs (for search)</td><td>TAU Moodle</td><td>A folder on your device that you can open and delete</td></tr>
-<tr><td>Your settings: hidden courses, classes you added, credits, what-if grades, reminder choices</td><td>You</td><td>On your device</td></tr>
+<tr><td>Your settings: hidden courses, classes you added, credits, what-if grades, reminder choices</td><td>You</td><td>On your device. On iPhone and iPad, also in your iCloud account</td></tr>
 </tbody></table></div>
 <p>Your password and ID number are only ever sent to TAU's own sign-in pages. Moodly does not send them anywhere else, and the developer never sees them.</p>
 
@@ -59,6 +59,7 @@ th{color:var(--soft);font-weight:600}
 <li><strong>GitHub</strong> (Mac and Windows only), to check whether a newer version of Moodly is available. This sends an ordinary web request with no personal information.</li>
 <li><strong>The Moodly website</strong> (moodly-as.com), to fetch a small file with the current addresses of TAU's portal pages, so Moodly keeps working when TAU moves them. This sends an ordinary web request with no personal information.</li>
 <li><strong>bid-it</strong> (bid-it.appspot.com, a timetable helper made by TAU students), only when you choose your lecture and תרגול groups. Moodly sends it the course number and the semester, nothing else, and it is not told who you are.</li>
+<li><strong>Apple's iCloud</strong> (iPhone and iPad only). Your settings, the classes you added, your hidden courses and your Study progress are saved to your own iCloud account, and your TAU sign-in to iCloud Keychain, which Apple encrypts end to end. This is how Moodly looks the same on your iPhone and iPad. It happens between your devices and Apple: the developer cannot see any of it. Turning off iCloud, or iCloud Keychain, for your device in the Settings app stops it.</li>
 <li><strong>Apple Maps or Google Maps</strong>, only when you tap Map, to show a building.</li>
 </ul>
 <p>The developer has no server and receives none of your data. Moodly does not sell, rent or share your data with anyone, and it has no advertising, analytics or crash-reporting services.</p>
