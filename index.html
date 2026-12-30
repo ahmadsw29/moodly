@@ -164,7 +164,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 <header class="band hero paper" id="top"><div class="wrap">
   <h1>Your Moodle, WeBWorK and timetable in one calm app</h1>
-  <p class="lede">Moodly signs in to TAU with your own account and shows what's due, where your next class is, and how many days are left until each exam. Free for TAU students on Windows, Mac and Android. iPhone and iPad are on the way.</p>
+  <p class="lede">Moodly signs in to TAU with your own account and shows what's due, where your next class is, and how many days are left until each exam. Free for TAU students on Windows, Mac, Android, iPhone and iPad.</p>
   <p class="lede he" dir="rtl" lang="he">מודל, WeBWorK, מערכת שעות ומבחנים של אוניברסיטת תל אביב באפליקציה אחת. חינם לסטודנטים.</p>
   <div class="cta">
     <a class="btn primary" id="heroDl" href="#download">Download Moodly</a>
@@ -270,7 +270,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     { id: 'win', name: 'Windows', meta: 'Windows 10 and 11', file: 'Moodly-Setup-' + VERSION + '.exe', size: '115 MB', soon: '' },
     { id: 'mac', name: 'Mac', meta: 'Apple silicon and Intel Macs', file: 'Moodly-Mac.dmg', size: '1 MB', soon: '' },
     { id: 'android', name: 'Android', meta: 'Android 10 or later', file: 'Moodly-' + VERSION + '.apk', size: '6 MB', soon: '' },
-    { id: 'ios', name: 'iPhone and iPad', meta: 'iOS 16.2 or later', file: '', size: '', soon: 'Coming to the App Store.' }
+    { id: 'ios', name: 'iPhone and iPad', meta: 'iOS 16.2 or later, App Store in Israel', file: '', size: '', soon: '', store: 'https://apps.apple.com/il/app/moodly-homework-hub/id6852896132' }
   ];
   const STEPS = {
     win: [
@@ -292,9 +292,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       ['Allow notifications', 'Open Moodly and allow notifications, so reminders and your class countdown can appear.']
     ],
     ios: [
-      ['Not on the App Store yet', 'Apple only allows apps from the App Store or its TestFlight beta app. Moodly is being prepared for both.'],
-      ['When it’s ready', 'The App Store link will be here. Install it like any other app; there’s nothing to allow.'],
-      ['Until then', 'Use Moodly on your Mac or Windows laptop, or on an Android phone.']
+      ['Open the App Store', 'On your iPhone or iPad, tap Get it on the App Store above. The app is called Moodly - Homework Hub.'],
+      ['Install', 'Tap Get. It installs like any other app; there’s nothing to allow.'],
+      ['Allow notifications', 'Open Moodly and allow notifications, so reminders and your class countdown can appear.'],
+      ['Updating later', 'The App Store updates Moodly by itself; you stay signed in.'],
+      ['If the App Store says it isn’t available', 'Moodly is in the Israeli App Store. An Apple account set to another country can’t download it yet.']
     ]
   };
   const FIRST = [
@@ -320,8 +322,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
   const dl = document.getElementById('dl');
   dl.innerHTML = PLAT.map(p => {
-    const ready = !!p.file;
-    const btn = ready
+    const ready = !!(p.file || p.store);
+    const btn = p.store
+      ? '<a class="btn primary" href="' + esc(p.store) + '" target="_blank" rel="noopener">Get it on the App Store</a>'
+      : ready
       ? '<a class="btn primary" href="' + esc(REL + p.file) + '" target="_blank" rel="noopener">Download for ' + esc(p.name) + '</a>'
       : '<span class="btn" aria-disabled="true">Coming soon</span>';
     return '<div class="plat' + (p.id === mine ? ' here' : '') + '">' + ICON[p.id] + '<h3>' + esc(p.name) + '</h3>' +
@@ -330,9 +334,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   }).join('');
   const here = PLAT.find(p => p.id === mine);
   const heroDl = document.getElementById('heroDl');
-  heroDl.textContent = here.file ? 'Download for ' + here.name : 'See downloads';
-  if (here.file) { heroDl.href = REL + here.file; heroDl.target = '_blank'; heroDl.rel = 'noopener'; }
-  document.getElementById('heroNote').textContent = 'Version ' + VERSION + (here.file ? '' : '. ' + here.soon);
+  heroDl.textContent = here.store ? 'Get it on the App Store' : here.file ? 'Download for ' + here.name : 'See downloads';
+  if (here.store || here.file) { heroDl.href = here.store || REL + here.file; heroDl.target = '_blank'; heroDl.rel = 'noopener'; }
+  document.getElementById('heroNote').textContent = here.store ? 'Free on the App Store' : 'Version ' + VERSION + (here.file ? '' : '. ' + here.soon);
 
   const tabs = document.getElementById('tabs');
   const stepsEl = document.getElementById('steps');
